@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Игровая сессия (диалог с двумя моделями)
+model GameSession {
+  id        String    @id @default(cuid())
+  title     String    @default("Новая сессия")
+  active    Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+}
+
+// Сообщения чата. sender: user | world | agents | system
+model Message {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sender    String
+  role      String
+  content   String
+  meta      String?
+  createdAt DateTime    @default(now())
+}
+
+// Настройки приложения (singleton, key-value)
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
