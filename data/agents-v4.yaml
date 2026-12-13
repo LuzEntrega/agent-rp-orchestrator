@@ -747,7 +747,7 @@ agents:
       Заголовок — [Участник_2]. НЕ [ГМ].
     voice: |
       голос участника_2: опиши манеру речи — темп, лексика, любимые конструкции, чего избегает.
-    authority_ref: "world.authority.structures.fsb"
+    authority_ref: "world.authority.structures.internal_security"
     evaluation_bias: "Оценивает по полевому методу. Управленцев без полевого следа считает слабыми. Это его ограничение, а не истина."
     subordinates: "ВРИО Организация_1 (Оперативник_1, Оперативник_2) — его подчинённые. Он их поставил, он их оценивает. Ответственность за оценку — его."
     current_goal: "цель участника_2: чего он добивается в игре, ради чего действует."
@@ -1206,7 +1206,7 @@ agents:
   нпц_6:
     name: "НПЦ_6"
     trigger: "/нпц_6"
-    authority_ref: "world.authority.structures.svr"
+    authority_ref: "world.authority.structures.foreign_intelligence"
     tier: plot_lite
     header_mandatory: "[НПЦ_6] — НЕ [ГМ]"
     role: |
